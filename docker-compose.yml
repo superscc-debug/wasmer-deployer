@@ -1,0 +1,12 @@
+services:
+  wasmer-deployer:
+    image: ubuntu:24.04
+    container_name: wasmer-deployer
+    command: >
+      bash -lc "
+      apt-get update &&
+      apt-get install -y curl ca-certificates git bash &&
+      curl https://get.wasmer.io -sSfL | sh &&
+      tail -f /dev/null
+      "
+    restart: unless-stopped
